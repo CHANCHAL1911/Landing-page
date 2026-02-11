@@ -1,0 +1,755 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --main-bg: #F9F3EE;
+    --primary-dark: #273440;
+    --secondary-ui: #C1BAB8;
+    --panel-bg: #D8D1CB;
+    --bold-dark: #1E2B38;
+}
+
+body {
+    background: var(--bold-dark);
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    font-family: 'Poppins', sans-serif;
+    padding: 1rem;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    background: var(--main-bg);
+    border-radius: 25px;
+    padding: 2rem;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    padding: 0 0.5rem;
+}
+
+.logo img {
+    width: 50px;
+    height: auto;
+}
+
+.nav-links {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: center;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--bold-dark);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--bold-dark);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-buttons {
+    display: grid;
+    grid-auto-flow: column;
+    gap: 1.2rem;
+    align-items: center;
+    justify-content: end;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    color: var(--primary-dark);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.nav-buttons a:hover {
+    color: var(--bold-dark);
+}
+
+.nav-buttons span {
+    color: var(--secondary-ui);
+    font-weight: 300;
+    font-size: 1.2rem;
+}
+
+.signup-btn {
+    background: var(--bold-dark);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(30, 43, 56, 0.2);
+}
+
+.signup-btn:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 8px 18px rgba(30, 43, 56, 0.3);
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+    gap: 2rem;
+    position: relative;
+    margin-top: 1rem;
+}
+
+.hero-text {
+    display: grid;
+    gap: 1.2rem;
+}
+
+.hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--bold-dark);
+    line-height: 1.1;
+}
+
+.light-text {
+    font-weight: 400;
+    display: block;
+}
+
+.bold-text {
+    font-weight: 700;
+    display: block;
+    font-size: 1.1em;
+}
+
+.hero-text p {
+    color: var(--primary-dark);
+    max-width: 450px;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-top: 0.5rem;
+}
+
+
+.start-btn {
+    position: absolute;
+    bottom: 185px;
+    padding: 0.9rem 2.2rem;
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background: var(--bold-dark);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    z-index: 3;
+    left: 57%;
+    transform: translateX(-50%);
+    box-shadow: 0 6px 16px rgba(30, 43, 56, 0.25);
+}
+
+.start-btn:hover {
+    background: #000;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+
+
+.nft-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+}
+
+.card {
+    background: var(--panel-bg);
+    border-radius: 70px 70px 0 0;
+    padding: 2rem 1rem 0 1rem;
+    display: grid;
+    justify-items: center;
+    gap: 0.3rem;
+    overflow: hidden;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.card img {
+    width: 90px;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.25));
+    transition: 0.3s ease;
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card p:first-of-type {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1;
+}
+
+.price-tag {
+    background: white;
+    padding: 0.7rem 0;
+    font-weight: 800;
+    width: 120%;
+    text-align: center;
+    border-radius: 40px 40px 0 0;
+    font-size: 1.2rem;
+    margin-top: 0.3rem;
+}
+
+/* ===== HERO IMAGES ===== */
+.hero-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hand {
+    width: 110%;
+    max-width: 520px;
+    transform: rotate(7deg);
+    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.15));
+}
+
+.stone {
+    position: absolute;
+    top: 8%;
+    left: 5%;
+    width: 160px;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
+}
+
+.barcode {
+    position: absolute;
+    bottom: 50px;
+    left: 15%;
+    width: 250px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 12px;
+    padding: 0.5rem;
+    z-index: 2;
+    object-fit: fill;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.bottom-strip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    padding: 1rem 0.5rem;
+    background: rgba(216, 209, 203, 0.3);
+    border-radius: 10px;
+}
+
+.bottom-strip p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    transition: color 0.3s ease;
+    cursor: default;
+}
+
+.bottom-strip p:hover {
+    color: var(--bold-dark);
+}
+
+.star {
+    width: 40px;
+    opacity: 0.7;
+    margin: 0 5px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===== RESPONSIVE MEDIA QUERIES - COMPLETE ===== */
+
+@media (max-width: 992px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        text-align: center;
+    }
+
+    .hero-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero-text p {
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .nft-cards {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+        gap: 1.5rem;
+    }
+
+    .nav-links {
+        gap: 1.8rem;
+    }
+
+    .start-btn {
+        left: 50%;
+        bottom: 120px;
+    }
+
+    .hand {
+        max-width: 450px;
+    }
+
+    .stone {
+        width: 140px;
+        left: 10%;
+    }
+
+    .barcode {
+        width: 200px;
+        left: 20%;
+    }
+
+    /* Bottom strip square on tablet */
+    .bottom-strip {
+        border-radius: 0px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1.8rem;
+        gap: 1.8rem;
+    }
+
+    .navbar {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+        text-align: center;
+    }
+
+    .logo {
+        display: flex;
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 1.5rem;
+    }
+
+    .nav-buttons {
+        justify-content: center;
+    }
+
+    .nft-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        max-width: 600px;
+    }
+
+    .hero {
+        gap: 2rem;
+    }
+
+    .start-btn {
+        position: relative;
+        bottom: 0;
+        left: 0;
+        transform: none;
+        margin: 1.5rem auto 0;
+        display: inline-block;
+    }
+
+    .hero-image {
+        margin-top: 1rem;
+    }
+
+    .hand {
+        max-width: 400px;
+    }
+
+    .stone {
+        width: 120px;
+        top: 5%;
+        left: 8%;
+    }
+
+    .barcode {
+        width: 180px;
+        bottom: 40px;
+        left: 18%;
+    }
+
+    .bottom-strip {
+        gap: 1rem;
+        padding: 1rem;
+        border-radius: 0px;
+        /* Square */
+    }
+
+    .bottom-strip p {
+        font-size: 1rem;
+    }
+
+    .star {
+        width: 35px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 1.5rem;
+        width: 95%;
+    }
+
+    .navbar {
+        gap: 1rem;
+    }
+
+    .nav-links {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+
+    .nav-links a {
+        font-size: 1rem;
+    }
+
+    .nav-buttons {
+        flex-wrap: wrap;
+    }
+
+    .nft-cards {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+        margin-left: auto;
+        margin-right: auto;
+        gap: 1.8rem;
+    }
+
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .hero-text p {
+        font-size: 0.95rem;
+    }
+
+    .start-btn {
+        position: relative;
+        bottom: 0;
+        left: 0;
+        transform: none;
+        margin: 1rem auto 0;
+        display: block;
+        width: fit-content;
+        padding: 0.8rem 2rem;
+    }
+
+    .card {
+        padding: 1.8rem 0.8rem 0 0.8rem;
+    }
+
+    .card img {
+        max-width: 85px;
+    }
+
+    .price-tag {
+        width: 120%;
+        font-size: 1.2rem;
+    }
+
+    .hand {
+        max-width: 350px;
+    }
+
+    .stone {
+        width: 100px;
+    }
+
+    .barcode {
+        width: 160px;
+        bottom: 30px;
+    }
+
+    .bottom-strip {
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1.2rem;
+        border-radius: 10px;
+        /* Square */
+    }
+
+    .bottom-strip p {
+        font-size: 3rem;
+    }
+
+    .star {
+        width: 32px;
+        margin: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1.2rem;
+        border-radius: 20px;
+    }
+
+    .nav-links {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+    }
+
+    .nav-links a {
+        font-size: 0.95rem;
+        padding: 0.3rem;
+    }
+
+    .nav-buttons {
+        gap: 0.8rem;
+    }
+
+    .signup-btn {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.9rem;
+    }
+
+    .nav-buttons a {
+        font-size: 0.9rem;
+    }
+
+    .hero-text h1 {
+        font-size: 1.8rem;
+    }
+
+    .bold-text {
+        font-size: 1em;
+    }
+
+    .start-btn {
+        padding: 0.7rem 1.8rem;
+        font-size: 0.95rem;
+    }
+
+    .nft-cards {
+        max-width: 280px;
+    }
+
+    .card {
+        border-radius: 60px 60px 0 0;
+    }
+
+    .card h3 {
+        font-size: 1.3rem;
+    }
+
+    .price-tag {
+        font-size: 1.1rem;
+        padding: 0.7rem 0;
+        width: 115%;
+    }
+
+    .hand {
+        max-width: 300px;
+    }
+
+    .stone {
+        width: 85px;
+        top: 5%;
+        left: 5%;
+    }
+
+    .barcode {
+        width: 140px;
+        bottom: 25px;
+        left: 15%;
+    }
+
+    .bottom-strip {
+        padding: 1rem;
+        border-radius: 0px;
+        /* Square */
+    }
+
+    .bottom-strip p {
+        font-size: 0.95rem;
+    }
+
+    .star {
+        width: 28px;
+    }
+}
+
+
+@media (max-width: 360px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .nav-links {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .nav-buttons {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .hero-text h1 {
+        font-size: 1.6rem;
+    }
+
+    .hero-text p {
+        font-size: 0.9rem;
+    }
+
+    .start-btn {
+        padding: 0.6rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .nft-cards {
+        max-width: 240px;
+    }
+
+    .card {
+        padding: 1.5rem 0.5rem 0 0.5rem;
+    }
+
+    .card img {
+        max-width: 75px;
+    }
+
+    .card h3 {
+        font-size: 1.2rem;
+    }
+
+    .price-tag {
+        font-size: 1rem;
+        padding: 0.6rem 0;
+    }
+
+    .hand {
+        max-width: 250px;
+    }
+
+    .stone {
+        width: 70px;
+    }
+
+    .barcode {
+        width: 120px;
+        bottom: 20px;
+    }
+
+    .bottom-strip p {
+        font-size: 0.9rem;
+    }
+
+    .star {
+        width: 24px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .container {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    .start-btn,
+    .signup-btn,
+    .nav-buttons a,
+    .nav-links a::after {
+        display: none;
+    }
+}
+
+.text-center {
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
